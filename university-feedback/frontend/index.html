@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Feedback</title>
+</head>
+<body>
+    <h1>Course Feedback</h1>
+
+    <label>Course:</label>
+    <select id="courseSelect"></select>
+    <br><br>
+
+    <label>Rating (1-5):</label>
+    <input type="number" id="rating" min="1" max="5" value="5">
+    <br><br>
+
+    <label>Comments:</label>
+    <input type="text" id="comments">
+    <br><br>
+
+    <button id="submitBtn">Submit Feedback</button>
+
+    <h2>Feedbacks</h2>
+    <ul id="feedbackList"></ul>
+
+    <script src="script.js"></script>
+</body>
+</html>

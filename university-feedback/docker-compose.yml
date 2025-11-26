@@ -1,0 +1,37 @@
+version: '3.9'
+
+services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: mssql
+    environment:
+      SA_PASSWORD: "YourStrong!Passw0rd"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
+    healthcheck:
+      test: >
+        /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P "YourStrong!Passw0rd" -Q "SELECT 1"
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+
+  backend:
+    build: ./backend
+    container_name: backend
+    depends_on:
+      - mssql
+    environment:
+      DATABASE_URL: "mssql+pyodbc://sa:YourStrong!Passw0rd@mssql:1433/UniversityFeedback?driver=ODBC+Driver+18+for+SQL+Server"
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    depends_on:
+      backend:
+        condition: service_started
+    ports:
+      - "8080:80"
